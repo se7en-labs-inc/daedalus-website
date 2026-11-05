@@ -11,5 +11,6 @@ content:
       team: チーム
       download: ダウンロード
       reports: 月次レポート
+      support: サポートポータル
       flight: Flight
 ---

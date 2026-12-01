@@ -11,5 +11,6 @@ content:
       team: Team
       download: Download
       reports: Monthly Reports
+      support: Support
       flight: Flight
 ---

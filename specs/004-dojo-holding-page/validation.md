@@ -32,10 +32,14 @@ and Wrangler 4.62.0 through `npx`, the version the flake pins. Branch
 - The page was rendered in headless Chrome at 1440 by 1000 and 390 by 844
   pixels. At the narrow width the two side columns are hidden and nothing
   overflows.
+- `nix build .#default .#preview --no-link`: both packages built on
+  x86_64-linux. Each output holds the 12 pages and 39 copied files of the
+  main site, with `_redirects` equal to `static/_redirects`, and no file from
+  `dojo/`.
 - `git diff --check` passed. The dependency lockfile, flake inputs and npm
   dependency hash are unchanged.
 
 ## Limits
 
-The Nix default and preview packages were not built. No Cloudflare account
-configuration, DNS, authenticated deployment or remote build was tested.
+No Cloudflare account configuration, DNS, authenticated deployment or remote
+build was tested.

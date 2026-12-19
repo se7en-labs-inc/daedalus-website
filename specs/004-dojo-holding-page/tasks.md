@@ -16,4 +16,4 @@ precedes T006.
       dry-run and local HTTP behavior.
 - [x] T006 Document the Dojo site in `README.md`; record results in
       `validation.md`; inspect the final diff.
-- [ ] T007 [US2] Validate the Nix default and preview packages.
+- [x] T007 [US2] Validate the Nix default and preview packages.

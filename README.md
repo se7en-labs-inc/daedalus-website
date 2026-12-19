@@ -72,6 +72,35 @@ variable. A package `engines` field and a Netlify build variable do not select
 Cloudflare's build runtime. The supplied CI excerpt shows an engine warning
 followed by successful Eleventy output; it contains no fatal error.
 
+## Daedalus Dojo site
+
+`dojo/` holds a second Eleventy site, served at `dojo.daedaluswallet.io` by its
+own Worker, `daedalus-dojo-website`. It shares this repository's dependencies
+with the main site and nothing else: `dojo/eleventy.config.js` reads `dojo/src`
+and `dojo/static` and writes `_site-dojo`, and `dojo/wrangler.toml` serves that
+directory.
+
+```sh
+npm run develop:dojo   # http://localhost:8081
+npm run build:dojo
+npm run preview:dojo   # local Workers runtime, after building
+```
+
+For Workers Builds, connect the second Worker to this repository with the
+repository root as its root directory and:
+
+- Build command: `npm run build:dojo`
+- Deploy command: `npx wrangler@4.62.0 deploy --config dojo/wrangler.toml`
+- Non-production branch command:
+  `npx wrangler preview --config dojo/wrangler.toml`
+- Build watch paths: include `dojo/*`, `package.json` and `package-lock.json`.
+  The main Worker can exclude `dojo/*`.
+
+The custom domain is added in the Cloudflare dashboard, as for the main site.
+The site sets a content security policy in `dojo/static/_headers` that allows
+only same-origin images, styles and fonts, so a new kind of asset needs a
+matching entry there.
+
 ## Nix builds
 
 ```sh

@@ -1,0 +1,11 @@
+name = "daedalus-dojo-website"
+# Match the main site's Worker (../wrangler.toml).
+compatibility_date = "2026-01-31"
+
+[assets]
+directory = "../_site-dojo"
+html_handling = "auto-trailing-slash"
+not_found_handling = "404-page"
+
+# Required by the `wrangler preview` command used for non-production branches.
+[previews]

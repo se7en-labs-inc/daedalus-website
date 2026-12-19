@@ -9,3 +9,17 @@
 /clock-sync https://daedalus.support.se7enlabs.com/help 302
 /ja/clock-sync/ https://daedalus.support.se7enlabs.com/help?lang=ja 302
 /ja/clock-sync https://daedalus.support.se7enlabs.com/help?lang=ja 302
+# Daedalus opens these from its manual update button, its Flight screen, its
+# Help menu and its support settings. Keep them.
+/en/download/ /download/ 302
+/en/download /download/ 302
+/flight/ /download/ 302
+/flight /download/ 302
+/en/flight/ /download/ 302
+/en/flight /download/ 302
+/ja/flight/ /ja/download/ 302
+/ja/flight /ja/download/ 302
+/known-issues/ https://daedalus.support.se7enlabs.com/help 302
+/known-issues https://daedalus.support.se7enlabs.com/help 302
+/ja/known-issues/ https://daedalus.support.se7enlabs.com/help?lang=ja 302
+/ja/known-issues https://daedalus.support.se7enlabs.com/help?lang=ja 302

@@ -76,6 +76,7 @@ yarn.lock
 result*
 .direnv
 _site
+_site-dojo
 .wrangler/
 .dev.vars
 .dev.vars.*

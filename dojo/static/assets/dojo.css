@@ -1,0 +1,121 @@
+@font-face {
+  font-family: 'Noto Sans'; font-weight: 300; font-style: normal; font-display: swap;
+  src: url('/assets/fonts/noto-sans-300.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans'; font-weight: 400; font-style: normal; font-display: swap;
+  src: url('/assets/fonts/noto-sans-400.woff2') format('woff2');
+}
+@font-face {
+  font-family: 'Noto Sans'; font-weight: 600; font-style: normal; font-display: swap;
+  src: url('/assets/fonts/noto-sans-600.woff2') format('woff2');
+}
+
+:root {
+  --ink: #16161a;
+  --ink-soft: #3a3a40;
+  --ink-muted: #6a665e;
+  --paper-top: #faf7ef;
+  --paper-bottom: #e9e2d1;
+  --seal: #cf3222;
+}
+
+* { box-sizing: border-box; }
+
+html { background: var(--paper-bottom); }
+
+body {
+  margin: 0;
+  min-height: 100vh;
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  font-family: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-weight: 400;
+  color: var(--ink);
+  background: linear-gradient(165deg, var(--paper-top), var(--paper-bottom)) fixed;
+  -webkit-font-smoothing: antialiased;
+}
+
+main {
+  position: relative;
+  flex: 1;
+  width: 100%;
+  max-width: 68rem;
+  padding: clamp(1.5rem, 5vw, 4rem) 1.5rem 2rem;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+}
+
+.mark {
+  width: min(78vw, 30rem);
+  height: auto;
+  margin-bottom: clamp(0.25rem, 2vw, 1.25rem);
+}
+.mark-small { width: min(50vw, 14rem); }
+
+h1 {
+  margin: 0;
+  font-weight: 300;
+  font-size: clamp(2.6rem, 9vw, 5.25rem);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.soon {
+  margin: 0.55em 0 0;
+  font-weight: 600;
+  font-size: clamp(1.7rem, 5.6vw, 3.4rem);
+  line-height: 1.2;
+  letter-spacing: 0.02em;
+}
+.tm {
+  color: var(--seal);
+  font-weight: 400;
+  font-size: 0.62em;
+  vertical-align: 0.55em;
+  letter-spacing: 0;
+}
+
+.lede {
+  max-width: 34rem;
+  margin: 2rem 0 0;
+  font-size: 1.125rem;
+  line-height: 1.6;
+  color: var(--ink-soft);
+}
+.note {
+  margin: 1.25rem 0 0;
+  font-size: 1rem;
+  color: var(--ink-muted);
+}
+
+/* The two side columns read top to bottom, as the columns of a stamp-book page do. */
+.col { display: none; }
+@media (min-width: 60rem) {
+  .col {
+    display: block;
+    position: absolute;
+    top: 6rem;
+    margin: 0;
+    writing-mode: vertical-rl;
+    font-size: 1.05rem;
+    letter-spacing: 0.14em;
+    color: var(--ink-soft);
+  }
+  .col-left { left: 2rem; }
+  .col-right { right: 2rem; }
+}
+
+footer {
+  padding: 1.5rem;
+  font-size: 0.875rem;
+  color: var(--ink-muted);
+}
+
+a { color: inherit; text-underline-offset: 0.2em; }
+a:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }

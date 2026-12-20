@@ -1,0 +1,53 @@
+{
+  "platforms": {
+    "windows": {
+      "exe": {
+        "version": "99.0.0",
+        "URL": "https://daedalus-downloads.se7enlabs.org/dojo/daedalus-99.0.0-1-dojo-0000000-x86_64-windows.exe",
+        "hash": "1bc40e2263644d0050026feeb3b71a6e21edc8f4709f440a49076c19cdb85fda",
+        "SHA256": "b40d77a6596ec4613661af2e15cd10fc90f571d776f487cb4cf62f57811c1d7d",
+        "signature": "-----BEGIN PGP SIGNATURE-----\n\nZml4dHVyZSBzaWduYXR1cmUsIG5vdCBhIHJlYWwgb25l\n=AAAA\n-----END PGP SIGNATURE-----\n"
+      }
+    },
+    "macos": {
+      "aarch64": {
+        "version": "99.0.0",
+        "URL": "https://daedalus-downloads.se7enlabs.org/dojo/daedalus-99.0.0-1-dojo-0000000-aarch64-darwin.pkg",
+        "hash": "61f33e8bd7e0b6df3ac2d7e565b7012543cb35bfb62a68b193533febd1a8fad1",
+        "SHA256": "887eafedfc13fb51cb1400be5099fa24bd7ca08da3be9ccf9a958ec20a280a8a",
+        "signature": null
+      }
+    },
+    "linux": {
+      "deb": {
+        "version": "99.0.0",
+        "URL": "https://daedalus-downloads.se7enlabs.org/dojo/daedalus-99.0.0-1-dojo-0000000-x86_64-linux.deb",
+        "hash": "8e84131248e4ccba30e5ab3da3cb018615f4df2131c354d125267b1f64a259b6",
+        "SHA256": "a8f0c779b2238b6a690fa90ccfc9be7f2eba9342f2d8341c6fc8a02929c3ea99",
+        "signature": null
+      },
+      "rpm": {
+        "version": "99.0.0",
+        "URL": "https://daedalus-downloads.se7enlabs.org/dojo/daedalus-99.0.0-1-dojo-0000000-x86_64-linux.rpm",
+        "hash": "61bec212a686473d6577db97fb70c47703bef195f9388d8313ab357bb7c38343",
+        "SHA256": "23e6500f8ce4e6c113bdcb11591f01610e334c98d661bc53f8b80379f41cdc92",
+        "signature": null
+      },
+      "arch": {
+        "version": "99.0.0",
+        "URL": "https://daedalus-downloads.se7enlabs.org/dojo/daedalus-99.0.0-1-dojo-0000000-x86_64-linux.pkg.tar.zst",
+        "hash": "cddaf92f0a7ddafd569dd4e5ad0b352228416608c5d245871c54bef06912bd6e",
+        "SHA256": "e4a1e6951c9f1dfaa2ef4039df29fe72aa65e89e8684384c742dbec4b94c2360",
+        "signature": null
+      },
+      "bin": {
+        "version": "99.0.0",
+        "URL": "https://daedalus-downloads.se7enlabs.org/dojo/daedalus-99.0.0-1-dojo-0000000-x86_64-linux.bin",
+        "hash": "a69e39700d49eb0d85bf1be90c12d0e36c5f146ebcd710924112e2080ffd09b5",
+        "SHA256": "b79eff157aec51f274ec676794d6d1d31749dda11263ed7747175e93ad5c7b3d",
+        "signature": null
+      }
+    }
+  },
+  "release_notes": null
+}

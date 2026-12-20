@@ -1,0 +1,38 @@
+---
+layout: base.njk
+pagination:
+  data: languages
+  size: 1
+  alias: language
+permalink: "{{ language.prefix }}/networks/index.html"
+pageKey: networks
+pageRoute: /networks/
+---
+{%- set g = i18n[language.code].global %}
+{%- set c = i18n[language.code].pages.networks %}
+{%- set checkedOn = networks.checked | longDate(g.date) %}
+    <div class="page-head">
+      <h1>{{ c.heading }}</h1>
+      <p class="lede">
+        {{ c.lede }}
+      </p>
+      <p class="checked">{{ c.checked | fmt({ date: checkedOn }) }}</p>
+    </div>
+
+    {%- for n in networks.list %}
+    {%- set text = g.networks[n.id] %}
+    <section class="network" aria-labelledby="network-{{ loop.index }}">
+      <h2 id="network-{{ loop.index }}">{{ n.name }}</h2>
+      <p>{{ text.tests }}</p>
+      <dl class="facts">
+        <div><dt>{{ c.facts.magic }}</dt><dd><span class="magic">{{ n.magic }}</span></dd></div>
+        <div><dt>{{ c.facts.respin }}</dt><dd>{{ n.chainStarted | longDate(g.date) }}</dd></div>
+        <div><dt>{{ c.facts.faucet }}</dt><dd><a href="{{ n.faucet.url }}">{{ n.faucet.label }}</a></dd></div>
+        <div><dt>{{ c.facts.explorer }}</dt><dd><a href="{{ n.explorer.url }}">{{ n.explorer.label }}</a></dd></div>
+        <div><dt>{{ c.facts.operations }}</dt><dd><a href="{{ n.operations.url }}">{{ text.operations_label }}</a></dd></div>
+      </dl>
+      <p>
+        {{ text.respin }}
+      </p>
+    </section>
+    {%- endfor %}

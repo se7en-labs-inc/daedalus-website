@@ -1,28 +1,51 @@
 @font-face {
-  font-family: 'Noto Sans'; font-weight: 300; font-style: normal; font-display: swap;
+  font-family: 'Noto Sans';
+  font-weight: 300;
+  font-style: normal;
+  font-display: swap;
   src: url('/assets/fonts/noto-sans-300.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Noto Sans'; font-weight: 400; font-style: normal; font-display: swap;
+  font-family: 'Noto Sans';
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
   src: url('/assets/fonts/noto-sans-400.woff2') format('woff2');
 }
 @font-face {
-  font-family: 'Noto Sans'; font-weight: 600; font-style: normal; font-display: swap;
+  font-family: 'Noto Sans';
+  font-weight: 600;
+  font-style: normal;
+  font-display: swap;
   src: url('/assets/fonts/noto-sans-600.woff2') format('woff2');
 }
 
 :root {
   --ink: #16161a;
   --ink-soft: #3a3a40;
-  --ink-muted: #6a665e;
+  --ink-muted: #68645d;
   --paper-top: #faf7ef;
   --paper-bottom: #e9e2d1;
   --seal: #cf3222;
+  /* The seal's red as text smaller than 24px, or 18.66px bold, on paper. */
+  --seal-text: #be2e1f;
+  --line: rgba(22, 22, 26, 0.16);
+  --mono:
+    ui-monospace, 'SFMono-Regular', Menlo, Consolas, 'Liberation Mono',
+    monospace;
 }
 
-* { box-sizing: border-box; }
+* {
+  box-sizing: border-box;
+}
 
-html { background: var(--paper-bottom); }
+[hidden] {
+  display: none !important;
+}
+
+html {
+  background: var(--paper-bottom);
+}
 
 body {
   margin: 0;
@@ -31,11 +54,104 @@ body {
   display: flex;
   flex-direction: column;
   align-items: center;
-  font-family: 'Noto Sans', system-ui, -apple-system, 'Segoe UI', sans-serif;
+  font-family:
+    'Noto Sans',
+    system-ui,
+    -apple-system,
+    'Segoe UI',
+    sans-serif;
   font-weight: 400;
+  line-height: 1.6;
   color: var(--ink);
-  background: linear-gradient(165deg, var(--paper-top), var(--paper-bottom)) fixed;
+  background: linear-gradient(165deg, var(--paper-top), var(--paper-bottom))
+    fixed;
   -webkit-font-smoothing: antialiased;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+}
+a:focus-visible,
+summary:focus-visible {
+  outline: 2px solid var(--seal);
+  outline-offset: 3px;
+}
+
+code,
+pre {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+}
+
+/* Header: the mark small, and the three pages. */
+
+.site-header {
+  width: 100%;
+  max-width: 68rem;
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.5rem 1rem;
+  padding: 1rem 1.5rem 0;
+}
+.brand {
+  display: flex;
+  align-items: center;
+  gap: 0.6rem;
+  text-decoration: none;
+  font-size: 1.125rem;
+}
+.brand img {
+  width: 3rem;
+  height: 3rem;
+}
+.site-header nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 1.5rem;
+  margin-inline-start: auto;
+}
+/* The language switch sits after the page links, set off by a rule. */
+.site-header .lang-switch {
+  margin-inline-start: 0;
+  padding-inline-start: 1rem;
+  border-inline-start: 1px solid var(--line);
+  gap: 0 1rem;
+}
+.site-header nav a {
+  padding: 0.25rem 0 0.2rem;
+  border-bottom: 2px solid transparent;
+  color: var(--ink-soft);
+  text-decoration: none;
+}
+.site-header nav a:hover {
+  border-bottom-color: var(--ink-muted);
+}
+.site-header nav a[aria-current] {
+  border-bottom-color: var(--seal);
+  color: var(--ink);
+}
+
+/* The home page carries the mark large, so the header shows only the links. */
+.has-hero .brand {
+  visibility: hidden;
+}
+
+@media (max-width: 30rem) {
+  /* Hidden from sight, kept as the link's name. */
+  .brand span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip: rect(0 0 0 0);
+    white-space: nowrap;
+  }
+  .site-header nav {
+    column-gap: 1.1rem;
+  }
 }
 
 main {
@@ -43,72 +159,305 @@ main {
   flex: 1;
   width: 100%;
   max-width: 68rem;
-  padding: clamp(1.5rem, 5vw, 4rem) 1.5rem 2rem;
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  text-align: center;
+  padding: clamp(1.5rem, 5vw, 3rem) 1.5rem 3rem;
 }
-
-.mark {
-  width: min(78vw, 30rem);
-  height: auto;
-  margin-bottom: clamp(0.25rem, 2vw, 1.25rem);
-}
-.mark-small { width: min(50vw, 14rem); }
 
 h1 {
   margin: 0;
   font-weight: 300;
-  font-size: clamp(2.6rem, 9vw, 5.25rem);
   line-height: 1.1;
   letter-spacing: -0.01em;
 }
-
-.soon {
-  margin: 0.55em 0 0;
+h2 {
+  margin: 2.5rem 0 0.75rem;
+  font-size: 1.375rem;
   font-weight: 600;
-  font-size: clamp(1.7rem, 5.6vw, 3.4rem);
-  line-height: 1.2;
-  letter-spacing: 0.02em;
+  line-height: 1.3;
 }
-.tm {
-  color: var(--seal);
-  font-weight: 400;
-  font-size: 0.62em;
-  vertical-align: 0.55em;
-  letter-spacing: 0;
+h3 {
+  margin: 0;
+  font-size: 1.125rem;
+  font-weight: 600;
+  line-height: 1.3;
+}
+p {
+  margin: 0.9rem 0 0;
 }
 
-.lede {
-  max-width: 34rem;
-  margin: 2rem 0 0;
+/* Buttons are ink; the seal's red marks what is pointed at. */
+.button {
+  display: inline-block;
+  padding: 0.65rem 1.15rem;
+  border-radius: 3px;
+  background: var(--ink);
+  color: var(--paper-top);
+  font-weight: 600;
+  line-height: 1.25;
+  text-decoration: none;
+}
+.button:hover {
+  background: var(--seal);
+}
+
+/* "Test ada only", set as a seal impression. */
+.stamp {
+  display: inline-block;
+  margin: 1.5rem 0 0;
+  padding: 0.35rem 0.85rem 0.4rem;
+  border: 2px solid var(--seal);
+  border-radius: 4px;
+  color: var(--seal-text);
+  font-weight: 600;
+  letter-spacing: 0.03em;
+  transform: rotate(-2deg);
+}
+
+/* Home and 404: centred on the mark, as the holding page was. */
+
+.home main {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  text-align: center;
+}
+.home h1 {
+  font-size: clamp(2.6rem, 9vw, 5.25rem);
+}
+
+.mark {
+  width: min(70vw, 24rem);
+  height: auto;
+  margin-bottom: clamp(0.25rem, 2vw, 1rem);
+}
+.mark-small {
+  width: min(50vw, 14rem);
+}
+
+.intro {
+  max-width: 35rem;
+  margin-top: 1.5rem;
   font-size: 1.125rem;
-  line-height: 1.6;
   color: var(--ink-soft);
 }
-.note {
-  margin: 1.25rem 0 0;
-  font-size: 1rem;
+.lede {
+  max-width: 38rem;
+  font-size: 1.125rem;
+  color: var(--ink-soft);
+}
+.home .lede {
+  margin-top: 2rem;
+}
+
+.build {
+  width: 100%;
+  max-width: 44rem;
+  margin-top: 3rem;
+}
+.build h2 {
+  margin: 0;
+  font-size: 1.125rem;
+}
+.build-line {
+  margin-top: 0.4rem;
+  font-size: 1.25rem;
+}
+.buttons {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 1rem 2.5rem;
+  margin-top: 1.25rem;
+}
+.os-buttons {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 0.5rem;
+}
+.os-buttons .os-name {
+  margin: 0 0.35rem 0 0;
+  font-weight: 600;
+}
+.build-more {
   color: var(--ink-muted);
+  font-size: 0.9375rem;
+  margin-top: 1.25rem;
 }
 
 /* The two side columns read top to bottom, as the columns of a stamp-book page do. */
-.col { display: none; }
+.col {
+  display: none;
+}
 @media (min-width: 60rem) {
   .col {
     display: block;
     position: absolute;
-    top: 6rem;
+    top: 3rem;
+    max-height: 30rem;
     margin: 0;
     writing-mode: vertical-rl;
     font-size: 1.05rem;
     letter-spacing: 0.14em;
     color: var(--ink-soft);
   }
-  .col-left { left: 2rem; }
-  .col-right { right: 2rem; }
+  .col-left {
+    left: 2rem;
+  }
+  .col-right {
+    right: 2rem;
+  }
+}
+
+/* Inner pages: one reading column. */
+
+.inner main {
+  max-width: 48rem;
+}
+.inner h1 {
+  font-size: clamp(2.4rem, 7vw, 3.75rem);
+}
+.page-head {
+  position: relative;
+  padding-bottom: 0.5rem;
+}
+.page-head .lede {
+  margin-top: 1rem;
+}
+.checked {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+}
+
+/* On wide screens the stamp sits in the corner of the page heading. */
+@media (min-width: 48rem) {
+  .page-head .stamp {
+    position: absolute;
+    top: 0.6rem;
+    right: 0;
+    max-width: 9.5rem;
+    margin: 0;
+  }
+  .page-head h1 {
+    padding-right: 10rem;
+  }
+}
+
+.state {
+  font-size: 1.125rem;
+}
+
+.files {
+  margin-top: 2rem;
+}
+.files .build-line {
+  margin: 0;
+}
+
+.unsigned {
+  margin-top: 1rem;
+  padding: 0.6rem 1rem;
+  border-left: 3px solid var(--seal);
+  background: rgba(207, 50, 34, 0.07);
+}
+
+.os-heading {
+  margin-top: 2.25rem;
+}
+
+.file {
+  padding: 1.25rem 0 1.5rem;
+  border-top: 1px solid var(--line);
+}
+.os-heading + .file {
+  border-top: none;
+  padding-top: 0.25rem;
+}
+.file-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem 1rem;
+}
+
+.facts {
+  display: grid;
+  grid-template-columns: max-content minmax(0, 1fr);
+  gap: 0.35rem 1.25rem;
+  margin: 1rem 0 0;
+}
+.facts > div {
+  display: contents;
+}
+.facts dt {
+  color: var(--ink-muted);
+}
+.facts dd {
+  margin: 0;
+  overflow-wrap: anywhere;
+}
+.file-name,
+.hash {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  word-break: break-all;
+}
+
+.check {
+  margin-top: 0.9rem;
+}
+.check summary {
+  cursor: pointer;
+  font-weight: 600;
+  width: fit-content;
+  max-width: 100%;
+}
+.check pre {
+  margin: 0.75rem 0 0;
+  padding: 0.75rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 3px;
+  background: rgba(255, 255, 255, 0.6);
+  white-space: pre-wrap;
+  word-break: break-all;
+}
+.check p code {
+  overflow-wrap: anywhere;
+}
+
+.network {
+  margin-top: 1rem;
+}
+.network .facts {
+  align-items: center;
+}
+/* The network magic is the number that tells networks apart, set as a seal. */
+.magic {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.75rem;
+  height: 2.75rem;
+  border-radius: 50%;
+  background: var(--seal);
+  color: var(--paper-top);
+  font-weight: 600;
+}
+
+@media (max-width: 30rem) {
+  .file-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .facts {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
+  }
+  .facts dt {
+    margin-top: 0.6rem;
+    font-size: 0.875rem;
+  }
 }
 
 footer {
@@ -116,6 +465,3 @@ footer {
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
-
-a { color: inherit; text-underline-offset: 0.2em; }
-a:focus-visible { outline: 2px solid var(--seal); outline-offset: 3px; }

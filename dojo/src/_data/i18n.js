@@ -13,7 +13,7 @@ function read(relPath) {
   return matter(fs.readFileSync(path.join(ROOT, relPath), 'utf8')).data.content
 }
 
-const pages = ['index', 'download', 'networks', 'help', '404']
+const pages = ['index', 'download', 'networks', 'releases', 'help', '404']
 
 module.exports = Object.fromEntries(
   languages.map(({ code }) => [

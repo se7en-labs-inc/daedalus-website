@@ -465,3 +465,84 @@ footer {
   font-size: 0.875rem;
   color: var(--ink-muted);
 }
+
+/* Release notes: the index table, and the notes' own Markdown. */
+
+.releases {
+  width: 100%;
+  margin-top: 1.5rem;
+  border-collapse: collapse;
+}
+.releases th,
+.releases td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-top: 1px solid var(--line);
+  text-align: start;
+  font-weight: 400;
+}
+.releases thead th {
+  border-top: none;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+}
+.releases tbody th {
+  font-weight: 600;
+}
+.releases-link {
+  color: var(--ink-muted);
+  font-size: 0.9375rem;
+  margin-top: 1.5rem;
+}
+.notes {
+  margin-top: 1.5rem;
+}
+.notes h3 {
+  margin-top: 2rem;
+}
+.release-notes article {
+  margin-bottom: 1rem;
+}
+.release-notes article h2 {
+  margin-top: 2.5rem;
+  font-size: 1.5rem;
+  font-weight: 300;
+}
+.list-heading {
+  font-size: 1.125rem;
+}
+.notes ul {
+  margin: 0.9rem 0 0;
+  padding-inline-start: 1.25rem;
+}
+.notes li + li {
+  margin-top: 0.4rem;
+}
+.notes code {
+  overflow-wrap: anywhere;
+  white-space: pre-wrap;
+}
+.notes table {
+  display: block;
+  max-width: 100%;
+  margin-top: 1rem;
+  overflow-x: auto;
+  border-collapse: collapse;
+}
+.notes th,
+.notes td {
+  padding: 0.5rem 1rem 0.5rem 0;
+  border-top: 1px solid var(--line);
+  text-align: start;
+  vertical-align: top;
+}
+.notes thead th {
+  border-top: none;
+  color: var(--ink-muted);
+  font-size: 0.875rem;
+  font-weight: 400;
+}
+.notes td:first-child {
+  font-family: var(--mono);
+  font-size: 0.875rem;
+  overflow-wrap: anywhere;
+}

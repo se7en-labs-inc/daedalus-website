@@ -36,6 +36,14 @@ function checkConnectSrc() {
   }
 }
 
+// The browser build of markdown-it, which the release notes page uses to
+// render the notes. It is copied from the installed package, so the version is
+// the one package-lock.json pins and nothing is committed twice.
+const VENDORED = {
+  '/assets/markdown-it.min.js':
+    'node_modules/markdown-it/dist/browser/markdown-it.umd.min.js',
+}
+
 // The Daedalus Dojo site, served at dojo.daedaluswallet.io. It shares this
 // repository's dependencies with the main site and nothing else: its own
 // input, its own output directory and its own Worker (dojo/wrangler.toml).
@@ -43,13 +51,19 @@ module.exports = function (eleventyConfig) {
   checkConnectSrc()
 
   eleventyConfig.addPassthroughCopy({ 'dojo/static': '.' })
+  eleventyConfig.addPassthroughCopy(
+    Object.fromEntries(
+      Object.entries(VENDORED).map(([url, file]) => [file, url.slice(1)]),
+    ),
+  )
 
-  // Short content hash of a file under dojo/static/, used as a cache-busting
-  // query value so a changed asset always gets a URL no browser has stored.
+  // Short content hash of a file under dojo/static/, or of a file copied in from
+  // an installed package (VENDORED), used as a cache-busting query value so a
+  // changed asset always gets a URL no browser has stored.
   eleventyConfig.addFilter('assetHash', (url) =>
     crypto
       .createHash('sha256')
-      .update(fs.readFileSync(path.join('dojo/static', url)))
+      .update(fs.readFileSync(VENDORED[url] || path.join('dojo/static', url)))
       .digest('hex')
       .slice(0, 10),
   )

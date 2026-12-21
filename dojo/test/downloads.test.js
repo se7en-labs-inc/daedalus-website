@@ -17,6 +17,7 @@ const {
   homeView,
   filesView,
   sizeText,
+  releasesHref,
 } = require('../static/assets/downloads.js')
 const catalogue = require('../src/_data/i18n.js').en.global.script
 const unsigned = require('./fixtures/unsigned.json')
@@ -836,7 +837,8 @@ function renderSigningKeyLines(manifest) {
   const realFetch = globalThis.fetch
   globalThis.document = {
     getElementById: stub,
-    querySelector: stub,
+    querySelector: (selector) =>
+      selector.includes('releases') ? null : stub(),
     createElement: stub,
   }
   globalThis.fetch = async () => ({ ok: false, status: 404 })
@@ -853,4 +855,26 @@ function renderSigningKeyLines(manifest) {
 test('renderFiles hides the signing key lines for an unsigned build and shows them for a signed one', () => {
   assert.deepEqual(renderSigningKeyLines(unsigned), [true, true])
   assert.deepEqual(renderSigningKeyLines(signed), [false, false])
+})
+
+test('releasesHref names the version of a build with one version, and the index otherwise', () => {
+  const one = readManifest(unsigned, MANIFEST)
+  assert.equal(
+    releasesHref('/releases/', one),
+    '/releases/?v=' + versionsOf(one)[0],
+  )
+  assert.equal(releasesHref('/ja/releases/', []), '/ja/releases/')
+  const mixed = copy(signed)
+  mixed.platforms.linux.deb.version = '98.0.0'
+  assert.equal(
+    releasesHref('/releases/', readManifest(mixed, MANIFEST)),
+    '/releases/',
+  )
+  const odd = copy(unsigned)
+  for (const group of Object.values(odd.platforms))
+    for (const entry of Object.values(group)) entry.version = '1.0.0-rc1'
+  assert.equal(
+    releasesHref('/releases/', readManifest(odd, MANIFEST)),
+    '/releases/',
+  )
 })

@@ -4,8 +4,9 @@
   Referrer-Policy: strict-origin-when-cross-origin
   Content-Security-Policy: default-src 'none'; script-src 'self'; connect-src https://daedalus-downloads.se7enlabs.org; img-src 'self'; style-src 'self'; font-src 'self'; base-uri 'none'; form-action 'none'; frame-ancestors 'none'
 
-# connect-src lets the download script read the manifest and file sizes from
-# the downloads host named in src/_data/downloads.js.
+# connect-src lets the download script read the manifest and file sizes, and the
+# release notes script read the release index and the notes, from the
+# downloads host named in src/_data/downloads.js.
 #
 # HTML uses Workers' default revalidation policy. The stylesheet, the script
 # and the mark are referenced with a content hash in the query string. Fonts

@@ -1,0 +1,61 @@
+---
+layout: base.njk
+pagination:
+  data: languages
+  size: 1
+  alias: language
+permalink: "{{ language.prefix }}/releases/index.html"
+pageKey: releases
+pageRoute: /releases/
+releasesScript: true
+---
+{%- set g = i18n[language.code].global %}
+{%- set c = i18n[language.code].pages.releases %}
+{%- set host = downloads.releases | hostOf %}
+    <div class="page-head">
+      <h1>{{ c.heading }}</h1>
+      <p class="lede">
+        {{ c.lede }}
+      </p>
+      <p class="stamp">{{ g.stamp }}</p>
+    </div>
+
+    <section class="release-notes" data-index="{{ downloads.releases }}"
+             data-lang="{{ language.code }}" data-path="{{ language.prefix }}/releases/"
+             data-date="{{ g.date | dump }}">
+      <div aria-live="polite">
+        <p data-when="loading" hidden>{{ c.loading }}</p>
+        <noscript><p>{{ c.noscript }}</p></noscript>
+        <p class="state" data-when="none" hidden>{{ c.unpublished }}</p>
+        <p class="state" data-when="failed" hidden>
+          {{ c.failed | fmt({ host: host }) }}
+        </p>
+        <p class="state" data-when="invalid" hidden>{{ c.invalid }}</p>
+        <p class="state" data-slot="not-found" hidden>{{ c.not_found }}</p>
+        <p class="state" data-notes-when="failed" hidden>{{ c.notes_failed }}</p>
+      </div>
+      <div data-when="ready" hidden>
+        <article data-slot="release" hidden>
+          <h2 data-slot="title"></h2>
+          <dl class="facts">
+            <div><dt>{{ c.facts.version }}</dt><dd data-slot="version"></dd></div>
+            <div><dt>{{ c.facts.date }}</dt><dd data-slot="date"></dd></div>
+            <div><dt>{{ c.facts.network }}</dt><dd data-slot="network"></dd></div>
+            <div><dt>{{ c.facts.tag }}</dt><dd><code data-slot="tag"></code></dd></div>
+          </dl>
+          <p data-notes-when="loading">{{ c.notes_loading }}</p>
+          <div class="notes" data-slot="notes" hidden></div>
+        </article>
+        <h2 class="list-heading">{{ c.list_heading }}</h2>
+        <table class="releases">
+          <thead>
+            <tr>
+              <th scope="col">{{ c.columns.version }}</th>
+              <th scope="col">{{ c.columns.date }}</th>
+              <th scope="col">{{ c.columns.network }}</th>
+            </tr>
+          </thead>
+          <tbody data-slot="list"></tbody>
+        </table>
+      </div>
+    </section>

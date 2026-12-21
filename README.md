@@ -53,11 +53,11 @@ with the intended Cloudflare account, use `npm run deploy`.
 
 `static/_redirects` preserves the legacy native-tokens and d0 redirects.
 `static/_headers` adds frame protection and one-week image caching, and marks
-`/sw.js` `no-cache`. HTML uses Workers' default browser revalidation policy;
-CSS and JS are linked with a content hash in the query string. `static/sw.js`
+`/sw.js` `no-cache`. HTML uses Workers' default browser revalidation policy; CSS
+and JS are linked with a content hash in the query string. `static/sw.js`
 removes the service worker the retired Gatsby site installed in visitors'
-browsers and must stay deployed. Missing
-URLs return the nearest `404.html`, including the Japanese page under `/ja/`.
+browsers and must stay deployed. Missing URLs return the nearest `404.html`,
+including the Japanese page under `/ja/`.
 
 Content changes are made in Git. The obsolete Netlify CMS and Identity admin
 page have been removed.
@@ -97,9 +97,56 @@ repository root as its root directory and:
   The main Worker can exclude `dojo/*`.
 
 The custom domain is added in the Cloudflare dashboard, as for the main site.
+
+The site has four pages, Home, Download, Networks and Help, and a 404 page. Two
+data files hold what changes:
+
+- `dojo/src/_data/downloads.js` names the manifest of the current build,
+  `https://daedalus-downloads.se7enlabs.org/dojo/daedalus-latest-version.json`.
+  The release tool writes it, and Home and Download read it in the browser on
+  every view, so publishing a build needs no site deploy. HTTP 404 shows "No
+  build has been published yet"; any other failure shows that the list could not
+  be loaded. The file also holds the fingerprint of the OpenPGP key that signs
+  the build's files and the address of its public key. When any file is signed,
+  the Download page shows both and does not fetch the key.
+- `dojo/src/_data/networks.js` holds each network's facts and the date they were
+  last checked. At a respin, read the facts again at the sources listed in the
+  file, change what moved and set `checked`. The sentences about what a network
+  tests and how often it is respun are in the catalogues, under `networks.<id>`
+  in `dojo/content/global/`.
+
+The site's text is in catalogues, one per language for what every page shares,
+`dojo/content/global/global-<code>.md`, and one per page,
+`dojo/content/pages/<page>/<page>-<code>.md`, for `index`, `download`,
+`networks`, `help` and `404`. A catalogue string is a whole sentence, and a
+value filled in later is a named placeholder such as `{version}`. To add a
+language, write that language's global catalogue and its five page catalogues
+with the keys and placeholders of the English ones, and add one entry to
+`dojo/src/_data/languages.js`: its code, its URL prefix (`/<code>`) and its Open
+Graph locale. Every page is then built under the prefix, and the language switch
+and the `hreflang` links appear. No template, script or stylesheet changes.
+`node --test dojo/test/i18n.test.js` checks that the keys and placeholders
+match, and the build stops if a template leaves a placeholder without a value
+(`dojo/markup.js`).
+
+`dojo/static/assets/downloads.js` writes every manifest value as text and uses a
+manifest only if every entry's URL is HTTPS under the manifest's directory, its
+file name uses letters, digits, `.`, `_`, `+` and `-`, its SHA-256 is 64
+hexadecimal digits, its name ends as its kind of file does, and its signature is
+null or one complete armored signature block. It reads each file's size with a
+`HEAD` request. Its unit tests and their fixtures are in `dojo/test/`, outside
+the built site:
+
+```sh
+node --test dojo/test/downloads.test.js
+node --test dojo/test/i18n.test.js
+node --test dojo/test/markup.test.js
+```
+
 The site sets a content security policy in `dojo/static/_headers` that allows
-only same-origin images, styles and fonts, so a new kind of asset needs a
-matching entry there.
+same-origin scripts, images, styles and fonts, and connections to the downloads
+host only, so a new kind of asset or host needs a matching entry there.
+`npm run build:dojo` stops if `connect-src` does not name the manifest's origin.
 
 ## Nix builds
 

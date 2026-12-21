@@ -1,0 +1,44 @@
+---
+layout: base.njk
+pagination:
+  data: languages
+  size: 1
+  alias: language
+permalink: "{{ language.prefix }}/help/index.html"
+pageKey: help
+pageRoute: /help/
+---
+{%- set c = i18n[language.code].pages.help %}
+    <div class="page-head">
+      <h1>{{ c.heading }}</h1>
+      <p class="lede">
+        {{ c.lede }}
+      </p>
+    </div>
+
+    <section aria-labelledby="report">
+      <h2 id="report">{{ c.report.heading }}</h2>
+      <p>
+        {{ c.report.how }}
+      </p>
+      <p>
+        <a class="button" href="https://github.com/input-output-hk/daedalus/issues/new?template=bug_report.yml">{{ c.report.button }}</a>
+      </p>
+      <p>
+        {{ c.report.public | fmtHtml({ link: { href: 'https://github.com/input-output-hk/daedalus/issues', text: c.report.public_link } }) | safe }}
+      </p>
+    </section>
+
+    <section aria-labelledby="ask">
+      <h2 id="ask">{{ c.ask.heading }}</h2>
+      <p>
+        {{ c.ask.text | fmtHtml({ link: { href: 'https://daedalus.support.se7enlabs.com/help', text: c.ask.link } }) | safe }}
+      </p>
+    </section>
+
+    <section aria-labelledby="security">
+      <h2 id="security">{{ c.security.heading }}</h2>
+      <p>
+        {{ c.security.text | fmtHtml({ link: { href: 'https://daedalus.support.se7enlabs.com/security', text: c.security.link } }) | safe }}
+      </p>
+    </section>

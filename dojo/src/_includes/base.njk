@@ -1,32 +1,72 @@
+{%- set g = i18n[language.code].global -%}
+{%- set c = i18n[language.code].pages[pageKey] -%}
 <!doctype html>
-<html lang="en">
+<html lang="{{ language.code }}">
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="color-scheme" content="light">
-  <title>{{ title }}</title>
-  <meta name="description" content="{{ description }}">
-  <link rel="canonical" href="https://dojo.daedaluswallet.io/">
+  <title>{{ c.meta.title }}</title>
+  <meta name="description" content="{{ c.meta.description }}">
+  {%- set canonical = 'https://dojo.daedaluswallet.io' + page.url %}
+  {%- if page.url != language.prefix + '/404.html' %}
+  <link rel="canonical" href="{{ canonical }}">
+  {%- if languages | length > 1 %}
+  {%- for l in languages %}
+  <link rel="alternate" hreflang="{{ l.code }}" href="https://dojo.daedaluswallet.io{{ l.prefix }}{{ pageRoute }}">
+  {%- endfor %}
+  <link rel="alternate" hreflang="x-default" href="https://dojo.daedaluswallet.io{{ languages[0].prefix }}{{ pageRoute }}">
+  {%- endif %}
+  {%- endif %}
   <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png">
   <link rel="apple-touch-icon" href="/apple-touch-icon.png">
   <link rel="preload" href="/assets/fonts/noto-sans-300.woff2" as="font" type="font/woff2" crossorigin>
   <link rel="stylesheet" href="/assets/dojo.css?v={{ '/assets/dojo.css' | assetHash }}">
+  {%- if downloadsScript %}
+  <script src="/assets/downloads.js?v={{ '/assets/downloads.js' | assetHash }}" defer></script>
+  {%- endif %}
   <meta property="og:type" content="website">
-  <meta property="og:site_name" content="Daedalus Dojo">
-  <meta property="og:title" content="{{ title }}">
-  <meta property="og:description" content="{{ description }}">
-  <meta property="og:url" content="https://dojo.daedaluswallet.io/">
+  <meta property="og:site_name" content="{{ g.site_name }}">
+  <meta property="og:locale" content="{{ language.locale }}">
+  {%- if languages | length > 1 %}
+  {%- for l in languages %}
+  {%- if l.code != language.code %}
+  <meta property="og:locale:alternate" content="{{ l.locale }}">
+  {%- endif %}
+  {%- endfor %}
+  {%- endif %}
+  <meta property="og:title" content="{{ c.meta.title }}">
+  <meta property="og:description" content="{{ c.meta.description }}">
+  <meta property="og:url" content="{{ canonical }}">
   <meta property="og:image" content="https://dojo.daedaluswallet.io/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta name="twitter:card" content="summary_large_image">
 </head>
-<body>
+<body class="{{ bodyClass or 'inner' }}">
+  <header class="site-header">
+    <a class="brand" href="{{ language.prefix }}/"{% if page.url == language.prefix + '/' %} aria-current="page"{% endif %}>
+      <img src="/assets/mark.webp?v={{ '/assets/mark.webp' | assetHash }}" width="1200" height="1200" alt="">
+      <span>{{ g.site_name }}</span>
+    </a>
+    <nav aria-label="{{ g.navigation.site_label }}">
+      {%- for item in [['/download/', g.navigation.download], ['/networks/', g.navigation.networks], ['/help/', g.navigation.help]] %}
+      <a href="{{ language.prefix }}{{ item[0] }}"{% if page.url == language.prefix + item[0] %} aria-current="page"{% endif %}>{{ item[1] }}</a>
+      {%- endfor %}
+    </nav>
+    {%- if languages | length > 1 %}
+    <nav class="lang-switch" aria-label="{{ g.navigation.language_label }}">
+      {%- for l in languages %}
+      <a href="{{ l.prefix }}{{ pageRoute }}" lang="{{ l.code }}" hreflang="{{ l.code }}"{% if l.code == language.code %} aria-current="true"{% endif %}>{{ i18n[l.code].global.language_name }}</a>
+      {%- endfor %}
+    </nav>
+    {%- endif %}
+  </header>
   <main>
 {{ content | safe }}
   </main>
   <footer>
-    Maintained by Se7en Labs &middot; <a href="https://daedaluswallet.io/">daedaluswallet.io</a>
+    {{ g.footer.maintained | fmtHtml({ link: { href: 'https://daedaluswallet.io/', text: 'daedaluswallet.io' } }) | safe }}
   </footer>
 </body>
 </html>

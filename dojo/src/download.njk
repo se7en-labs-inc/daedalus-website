@@ -1,0 +1,85 @@
+---
+layout: base.njk
+pagination:
+  data: languages
+  size: 1
+  alias: language
+permalink: "{{ language.prefix }}/download/index.html"
+pageKey: download
+pageRoute: /download/
+downloadsScript: true
+---
+{%- set g = i18n[language.code].global %}
+{%- set c = i18n[language.code].pages.download %}
+{%- set names = networks.list | networkNames(language.code) %}
+{%- set host = downloads.manifest | hostOf %}
+    <div class="page-head">
+      <h1>{{ c.heading }}</h1>
+      <p class="lede">
+        {{ c.lede | fmt({ networks: names }) }}
+      </p>
+      <p class="stamp">{{ g.stamp }}</p>
+    </div>
+
+    <section class="files" data-manifest="{{ downloads.manifest }}" data-view="download"
+             data-lang="{{ language.code }}" data-networks="{{ names }}" data-strings="{{ g.script | dump }}">
+      <div aria-live="polite">
+        <p data-when="loading" hidden>{{ c.loading }}</p>
+        <noscript><p>{{ c.noscript }}</p></noscript>
+        <p class="state" data-when="none" hidden>{{ c.unpublished }}</p>
+        <p class="state" data-when="failed" hidden>
+          {{ c.failed | fmt({ host: host }) }}
+        </p>
+        <p class="build-line" data-when="ready" data-slot="build-line" hidden></p>
+      </div>
+      <div data-when="ready" hidden>
+        <p class="unsigned" data-unsigned="all" hidden>
+          {{ c.unsigned_all }}
+        </p>
+        <p class="unsigned" data-unsigned="some" hidden>
+          {{ c.unsigned_some }}
+        </p>
+        <p class="signing-key" data-signing-key hidden>
+          {{ c.signing_key | fmtHtml({ fingerprint: { code: downloads.signingKey.fingerprint }, link: { href: downloads.signingKey.url, text: downloads.signingKey.url } }) | safe }}
+        </p>
+        <div data-slot="files"></div>
+      </div>
+    </section>
+
+    <template id="file-template">
+      <article class="file">
+        <div class="file-head">
+          <h3 data-slot="label"></h3>
+          <a class="button" data-slot="download">{{ c.file.download }}</a>
+        </div>
+        <dl class="facts">
+          <div><dt>{{ c.file.name }}</dt><dd class="file-name" data-slot="name"></dd></div>
+          <div data-if-versions hidden><dt>{{ c.file.version }}</dt><dd data-slot="file-version"></dd></div>
+          <div><dt>{{ c.file.size }}</dt><dd data-slot="size">{{ c.file.size_reading }}</dd></div>
+          <div><dt>SHA-256</dt><dd><code class="hash" data-slot="sha256"></code></dd></div>
+          <div><dt>{{ c.file.signature }}</dt><dd data-slot="signature"><span data-when-signed="no">{{ c.file.not_signed }}</span><span data-when-signed="yes"><a data-slot="signature-link">{{ c.file.signature_link }}</a></span></dd></div>
+        </dl>
+        <details class="check">
+          <summary>{{ c.file.check }}</summary>
+          <div data-slot="check"></div>
+        </details>
+      </article>
+    </template>
+
+    <template data-check="windows">
+      <p>{{ c.check.windows.open | fmtHtml({ command: { code: 'cd ~\\Downloads' } }) | safe }}</p>
+      <pre><code>(Get-FileHash -Algorithm SHA256 .\<span data-slot="name"></span>).Hash -eq '<span data-slot="sha256"></span>'</code></pre>
+      <p>{{ c.check.windows.result | fmtHtml({ match: { code: 'True' }, mismatch: { code: 'False' } }) | safe }}</p>
+    </template>
+
+    <template data-check="macos">
+      <p>{{ c.check.macos.open | fmtHtml({ command: { code: 'cd ~/Downloads' } }) | safe }}</p>
+      <pre><code>echo '<span data-slot="sha256"></span>  <span data-slot="name"></span>' | shasum -a 256 --check</code></pre>
+      <p>{{ c.check.macos.result | fmtHtml({ match: { html: '<code><span data-slot="name"></span>: OK</code>' }, mismatch: { code: 'FAILED' } }) | safe }}</p>
+    </template>
+
+    <template data-check="linux">
+      <p>{{ c.check.linux.open | fmtHtml({ command: { code: 'cd ~/Downloads' } }) | safe }}</p>
+      <pre><code>echo '<span data-slot="sha256"></span>  <span data-slot="name"></span>' | env LC_ALL=C sha256sum --check</code></pre>
+      <p>{{ c.check.linux.result | fmtHtml({ match: { html: '<code><span data-slot="name"></span>: OK</code>' }, mismatch: { code: 'FAILED' } }) | safe }}</p>
+    </template>

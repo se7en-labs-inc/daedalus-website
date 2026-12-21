@@ -15,6 +15,7 @@
         ".gitattributes"
         ".gitignore"
         "resources/*"
+        "dojo/content/*"
       ];
     };
 

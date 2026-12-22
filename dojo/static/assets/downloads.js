@@ -379,6 +379,15 @@ function renderHome(root, files, t) {
   }
 }
 
+// The address of the release notes of the build: the notes of its version when
+// the manifest names exactly one, three numbers, and the index otherwise.
+function releasesHref(base, files) {
+  const versions = versionsOf(files)
+  return versions.length === 1 && /^\d+\.\d+\.\d+$/.test(versions[0])
+    ? `${base}?v=${encodeURIComponent(versions[0])}`
+    : base
+}
+
 function showSigningKey(root, show) {
   for (const el of root.querySelectorAll('[data-signing-key]'))
     el.hidden = !show
@@ -390,6 +399,8 @@ function renderFiles(root, files, t) {
   for (const el of root.querySelectorAll('[data-unsigned]'))
     el.hidden = el.dataset.unsigned !== view.unsigned
   showSigningKey(root, view.showSigningKey)
+  const notes = document.querySelector('[data-releases-link] a')
+  if (notes) notes.href = releasesHref(notes.getAttribute('href'), files)
 
   const fileTemplate = document.getElementById('file-template')
   const list = root.querySelector('[data-slot="files"]')
@@ -491,6 +502,7 @@ if (typeof module === 'object' && module.exports) {
     homeView,
     filesView,
     sizeText,
+    releasesHref,
     FILES,
   }
 }

@@ -11,6 +11,8 @@ content:
     The files of the current Daedalus Dojo build, for {networks}. Each file
     lists its size and SHA-256 checksum, and the command that checks a
     downloaded copy against it.
+  releases: What each build contains is in the {link}.
+  releases_link: release notes
   loading: Reading the list of files…
   noscript: The list of files is read from the download server, which needs JavaScript.
   unpublished: No build has been published yet.

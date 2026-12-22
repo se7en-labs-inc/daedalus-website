@@ -98,8 +98,8 @@ repository root as its root directory and:
 
 The custom domain is added in the Cloudflare dashboard, as for the main site.
 
-The site has four pages, Home, Download, Networks and Help, and a 404 page. Two
-data files hold what changes:
+The site has five pages, Home, Download, Networks, Release notes and Help, and a
+404 page. These hold what changes:
 
 - `dojo/src/_data/downloads.js` names the manifest of the current build,
   `https://daedalus-downloads.se7enlabs.org/dojo/daedalus-latest-version.json`.
@@ -109,6 +109,60 @@ data files hold what changes:
   be loaded. The file also holds the fingerprint of the OpenPGP key that signs
   the build's files and the address of its public key. When any file is signed,
   the Download page shows both and does not fetch the key.
+- The release notes are published beside the manifest, so a release needs no
+  site deploy either. `dojo/static/assets/releases.js` reads the index,
+  `releases/index.json` in the manifest's directory, and the notes it names, and
+  the Release notes page (`/releases/`) lists the releases newest first by
+  version number and shows the notes of one. `/releases/?v=<version>` names the
+  release; with no `v` the newest is shown, and a version the index does not
+  list gets a plain "not found" line and the list. The index is:
+
+  ```json
+  {
+    "releases": [
+      {
+        "version": "12.0.1",
+        "date": "2026-12-21",
+        "network": "Musashi",
+        "tag": "dojo-12.0.1",
+        "title": { "en": "Daedalus Dojo 12.0.1 for Musashi" },
+        "notes": { "en": "releases/12.0.1/notes-en.md" }
+      }
+    ]
+  }
+  ```
+
+  `version` is three numbers, `date` is a real UTC `YYYY-MM-DD` date, `network`
+  is text of at most 64 characters, `tag` is the git tag (letters, digits, `.`,
+  `_` and `-`, at most 64). `title` and `notes` map a language code to a value.
+  `en` is required and the other languages are optional; the page uses the entry
+  for its own language and otherwise the `en` entry, marked `lang="en"`. A title
+  is text of at most 200 characters (UTF-16 code units, as JavaScript counts
+  them). A `notes` value is a path relative to the manifest's directory, of at
+  most 200 characters from letters, digits, `.`, `_`, `+`, `-` and `/`. That
+  character set already refuses a scheme, a backslash, a query, a fragment, a
+  percent-encoded segment and a space. The page also refuses a leading slash, an
+  empty, `.` or `..` segment, and anything that does not resolve under that
+  directory on that host. A notes file is UTF-8 Markdown (CommonMark, tables and
+  strikethrough). Raw HTML in it appears as text, images are not made, only
+  `https` links are made (each with `rel="noopener noreferrer"`) and headings
+  are set one level lower than written. The page refuses an index or a notes
+  file over 256 KB, uses an index only if every entry is valid, and asks for
+  fresh copies on every view. HTTP 404 on the index, or an index that lists no
+  release, shows "No release notes have been published yet"; any other failure
+  to get the index or the notes, a notes file that is not UTF-8 included, shows
+  that it could not be loaded, and an index that is not valid shows that the
+  list could not be read. The page renders the notes with markdown-it's browser
+  build, which the Dojo build copies from the installed package (the version
+  `package-lock.json` pins) to `/assets/markdown-it.min.js`; only the Release
+  notes page loads it. Notes never carry the signing key's fingerprint. The
+  notes come from the downloads host, while the Download page takes the
+  fingerprint from this repository's build, so a fingerprint in the notes would
+  be a second source for it.
+
+- The Download page links `/releases/?v=<version>`, with the version the
+  manifest reports when all its files have one version of three numbers, and
+  `/releases/` otherwise.
 - `dojo/src/_data/networks.js` holds each network's facts and the date they were
   last checked. At a respin, read the facts again at the sources listed in the
   file, change what moved and set `checked`. The sentences about what a network
@@ -118,16 +172,20 @@ data files hold what changes:
 The site's text is in catalogues, one per language for what every page shares,
 `dojo/content/global/global-<code>.md`, and one per page,
 `dojo/content/pages/<page>/<page>-<code>.md`, for `index`, `download`,
-`networks`, `help` and `404`. A catalogue string is a whole sentence, and a
-value filled in later is a named placeholder such as `{version}`. To add a
-language, write that language's global catalogue and its five page catalogues
-with the keys and placeholders of the English ones, and add one entry to
-`dojo/src/_data/languages.js`: its code, its URL prefix (`/<code>`) and its Open
-Graph locale. Every page is then built under the prefix, and the language switch
-and the `hreflang` links appear. No template, script or stylesheet changes.
-`node --test dojo/test/i18n.test.js` checks that the keys and placeholders
-match, and the build stops if a template leaves a placeholder without a value
-(`dojo/markup.js`).
+`networks`, `releases`, `help` and `404`. A catalogue string is a whole
+sentence, and a value filled in later is a named placeholder such as
+`{version}`. To add a language, write that language's global catalogue and its
+six page catalogues with the keys and placeholders of the English ones, and add
+one entry to `dojo/src/_data/languages.js`: its code, its URL prefix (`/<code>`)
+and its Open Graph locale. Every page is then built under the prefix, and the
+language switch and the `hreflang` links appear. No template, script or
+stylesheet changes. `node --test dojo/test/i18n.test.js` checks that the keys
+and placeholders match, and the build stops if a template leaves a placeholder
+without a value (`dojo/markup.js`).
+
+`dojo/static/assets/releases.js` writes the index's values as text and the notes
+as the HTML markdown-it renders from them, which holds no raw HTML, image,
+style, event handler or non-`https` link.
 
 `dojo/static/assets/downloads.js` writes every manifest value as text and uses a
 manifest only if every entry's URL is HTTPS under the manifest's directory, its
@@ -141,6 +199,7 @@ the built site:
 node --test dojo/test/downloads.test.js
 node --test dojo/test/i18n.test.js
 node --test dojo/test/markup.test.js
+node --test dojo/test/releases.test.js
 ```
 
 The site sets a content security policy in `dojo/static/_headers` that allows

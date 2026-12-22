@@ -8,6 +8,7 @@ content:
     language_label: Language
     download: Download
     networks: Networks
+    releases: Release notes
     help: Help
   footer:
     maintained: "Maintained by Se7en Labs · {link}"

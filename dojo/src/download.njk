@@ -45,6 +45,7 @@ downloadsScript: true
         <div data-slot="files"></div>
       </div>
     </section>
+    <p class="releases-link" data-releases-link>{{ c.releases | fmtHtml({ link: { href: language.prefix + '/releases/', text: c.releases_link } }) | safe }}</p>
 
     <template id="file-template">
       <article class="file">

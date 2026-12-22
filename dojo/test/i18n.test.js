@@ -31,6 +31,7 @@ const PAGES = [
   ['index.html', ''],
   ['download/index.html', 'download/'],
   ['networks/index.html', 'networks/'],
+  ['releases/index.html', 'releases/'],
   ['help/index.html', 'help/'],
   ['404.html', '404.html'],
 ]
@@ -121,6 +122,7 @@ test('every language has a catalogue for every page and an own name', () => {
       'help',
       'index',
       'networks',
+      'releases',
     ])
     assert.ok(i18n[code].global.language_name)
   }
@@ -205,7 +207,7 @@ test.after(() => {
     fs.rmSync(site.tmp, { recursive: true, force: true })
 })
 
-test('the English-only build writes the five pages at their addresses', () => {
+test('the English-only build writes the pages at their addresses', () => {
   const html = filesUnder(english.dir).filter((f) => f.endsWith('.html'))
   assert.deepEqual(html, [
     '404.html',
@@ -213,6 +215,7 @@ test('the English-only build writes the five pages at their addresses', () => {
     'help/index.html',
     'index.html',
     'networks/index.html',
+    'releases/index.html',
   ])
 })
 
@@ -233,11 +236,13 @@ test('a second language gets every page under its prefix, with its own lang', ()
     'help/index.html',
     'index.html',
     'networks/index.html',
+    'releases/index.html',
     'xx/404.html',
     'xx/download/index.html',
     'xx/help/index.html',
     'xx/index.html',
     'xx/networks/index.html',
+    'xx/releases/index.html',
   ])
   for (const [rel] of PAGES) {
     assert.match(page(both, path.join('xx', rel)), /<html lang="xx">/, rel)
@@ -396,6 +401,27 @@ test('a placeholder left in page text fails the marker check, and one in the scr
   assert.doesNotThrow(() =>
     assertAllMarked(['\u27e6xx:a\u27e7 {link}'], 'x', true),
   )
+})
+
+test('the release notes page hands the script its language, path and date format', () => {
+  for (const [prefix, code] of [
+    ['', 'en'],
+    ['xx/', 'xx'],
+  ]) {
+    const site = code === 'en' ? english : both
+    const root = page(site, `${prefix}releases/index.html`).match(
+      /<section[^>]*data-index="[^"]*"[^>]*>/,
+    )[0]
+    const attr = (name) =>
+      decode(root.match(new RegExp(`${name}="([^"]*)"`))[1])
+    assert.equal(attr('data-lang'), code)
+    assert.equal(attr('data-path'), `/${prefix}releases/`.replace('//', '/'))
+    assert.deepEqual(
+      JSON.parse(attr('data-date')),
+      code === 'en' ? i18n.en.global.date : marked(i18n.en.global.date, 'date'),
+    )
+    assert.equal(attr('data-index'), downloads.releases)
+  }
 })
 
 test('the script reads its strings and language from the root element', () => {

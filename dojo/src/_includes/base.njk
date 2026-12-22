@@ -25,6 +25,10 @@
   {%- if downloadsScript %}
   <script src="/assets/downloads.js?v={{ '/assets/downloads.js' | assetHash }}" defer></script>
   {%- endif %}
+  {%- if releasesScript %}
+  <script src="/assets/markdown-it.min.js?v={{ '/assets/markdown-it.min.js' | assetHash }}" defer></script>
+  <script src="/assets/releases.js?v={{ '/assets/releases.js' | assetHash }}" defer></script>
+  {%- endif %}
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="{{ g.site_name }}">
   <meta property="og:locale" content="{{ language.locale }}">
@@ -50,7 +54,7 @@
       <span>{{ g.site_name }}</span>
     </a>
     <nav aria-label="{{ g.navigation.site_label }}">
-      {%- for item in [['/download/', g.navigation.download], ['/networks/', g.navigation.networks], ['/help/', g.navigation.help]] %}
+      {%- for item in [['/download/', g.navigation.download], ['/networks/', g.navigation.networks], ['/releases/', g.navigation.releases], ['/help/', g.navigation.help]] %}
       <a href="{{ language.prefix }}{{ item[0] }}"{% if page.url == language.prefix + item[0] %} aria-current="page"{% endif %}>{{ item[1] }}</a>
       {%- endfor %}
     </nav>

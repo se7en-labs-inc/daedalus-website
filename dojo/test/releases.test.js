@@ -790,7 +790,7 @@ test('the page and the headers keep to the content security policy', () => {
   assert.doesNotMatch(html, /<style|\sstyle=|\son[a-z]+=/i)
   assert.doesNotMatch(html, /<(iframe|object|embed|form|video|audio)\b/i)
   for (const tag of html.match(/<(?:link|img|source|script)\b[^>]*>/g)) {
-    if (/rel="canonical"/.test(tag)) continue
+    if (/rel="(canonical|alternate)"/.test(tag)) continue
     assert.doesNotMatch(tag, /(?:src|href)="(?:https?:)?\/\//, tag)
   }
   for (const file of ['releases.js', 'markdown-it.min.js'])

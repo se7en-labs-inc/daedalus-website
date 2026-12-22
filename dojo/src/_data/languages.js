@@ -7,4 +7,9 @@
 // dojo/content/, global/global-<code>.md and pages/<page>/<page>-<code>.md for
 // each page. The language switch and the hreflang alternates appear in every
 // page's markup once this list has more than one entry.
-module.exports = [{ code: 'en', prefix: '', locale: 'en_US' }]
+// `image` is the link preview picture, a file under dojo/static/ with the
+// language's text drawn in it.
+module.exports = [
+  { code: 'en', prefix: '', locale: 'en_US', image: '/og.png' },
+  { code: 'ja', prefix: '/ja', locale: 'ja_JP', image: '/og-ja.png' },
+]

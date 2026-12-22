@@ -176,12 +176,16 @@ The site's text is in catalogues, one per language for what every page shares,
 sentence, and a value filled in later is a named placeholder such as
 `{version}`. To add a language, write that language's global catalogue and its
 six page catalogues with the keys and placeholders of the English ones, and add
-one entry to `dojo/src/_data/languages.js`: its code, its URL prefix (`/<code>`)
-and its Open Graph locale. Every page is then built under the prefix, and the
-language switch and the `hreflang` links appear. No template, script or
-stylesheet changes. `node --test dojo/test/i18n.test.js` checks that the keys
-and placeholders match, and the build stops if a template leaves a placeholder
-without a value (`dojo/markup.js`).
+one entry to `dojo/src/_data/languages.js`: its code, its URL prefix
+(`/<code>`), its Open Graph locale and its link preview picture, a file under
+`dojo/static/`. Every page is then built under the prefix, and the language
+switch and the `hreflang` links appear. No template or script changes. The
+bundled fonts are Latin subsets, so a language in another script also needs a
+`:lang()` rule in `dojo/static/assets/dojo.css` that names system fonts. The
+site is built in English and Japanese; Japanese is served under `/ja/`.
+`node --test dojo/test/i18n.test.js` checks that the keys and placeholders
+match, and the build stops if a template leaves a placeholder without a value
+(`dojo/markup.js`).
 
 `dojo/static/assets/releases.js` writes the index's values as text and the notes
 as the HTML markdown-it renders from them, which holds no raw HTML, image,

@@ -128,6 +128,48 @@ test('every language has a catalogue for every page and an own name', () => {
   }
 })
 
+// Japanese.
+
+// The keys whose Japanese is the English text: names, file name endings and
+// the version line, which has no word to translate.
+const SAME_IN_JAPANESE = [
+  'global.site_name',
+  'global.script.build_line_download',
+  'global.script.os.windows',
+  'global.script.os.macos',
+  'global.script.os.linux',
+  'global.script.files.windows_exe.short',
+  'global.script.files.macos_aarch64.short',
+  'global.script.files.macos_x86_64.short',
+  'global.script.files.linux_deb.short',
+  'global.script.files.linux_rpm.short',
+  'global.script.files.linux_arch.short',
+  'global.script.files.linux_bin.short',
+  'index.meta.title',
+]
+
+test('the site is built in English and Japanese', () => {
+  assert.deepEqual(
+    languages.map((l) => [l.code, l.prefix, l.locale]),
+    [
+      ['en', '', 'en_US'],
+      ['ja', '/ja', 'ja_JP'],
+    ],
+  )
+})
+
+test('the Japanese catalogues lack no key of the English ones', () => {
+  assert.deepEqual(differences(catalogueOf('en'), catalogueOf('ja')), [])
+})
+
+test('a Japanese string repeats the English one only for names and tokens', () => {
+  const en = flatten(catalogueOf('en'))
+  const same = Object.entries(flatten(catalogueOf('ja')))
+    .filter(([key, text]) => en[key] === text)
+    .map(([key]) => key)
+  assert.deepEqual(same.sort(), [...SAME_IN_JAPANESE].sort())
+})
+
 // Marker language.
 
 // A marker names its key and keeps the string's placeholders after it, so the
@@ -147,10 +189,11 @@ function marked(value, prefix = '') {
   )
 }
 
-// A copy of dojo/ in a temporary directory, built with Eleventy. With
-// `withMarkers`, the language list has a second entry, xx, and every
-// catalogue string of it is a marker.
-function build(withMarkers) {
+// A copy of dojo/ in a temporary directory, built with Eleventy for the
+// languages in `list`, the repository's own by default. With `withMarkers`,
+// the list gets one more entry, xx, and every catalogue string of it is a
+// marker.
+function build(withMarkers, list = languages) {
   const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'dojo-i18n-'))
   fs.cpSync(path.join(ROOT, 'dojo'), path.join(tmp, 'dojo'), {
     recursive: true,
@@ -160,12 +203,17 @@ function build(withMarkers) {
     path.join(ROOT, 'node_modules'),
     path.join(tmp, 'node_modules'),
   )
+  const built = withMarkers
+    ? [
+        ...list,
+        { code: 'xx', prefix: '/xx', locale: 'xx_XX', image: '/og.png' },
+      ]
+    : list
+  fs.writeFileSync(
+    path.join(tmp, 'dojo/src/_data/languages.js'),
+    `module.exports = ${JSON.stringify(built)}\n`,
+  )
   if (withMarkers) {
-    const list = [...languages, { code: 'xx', prefix: '/xx', locale: 'xx_XX' }]
-    fs.writeFileSync(
-      path.join(tmp, 'dojo/src/_data/languages.js'),
-      `module.exports = ${JSON.stringify(list)}\n`,
-    )
     const write = (rel, content) =>
       fs.writeFileSync(
         path.join(tmp, 'dojo/content', rel),
@@ -200,10 +248,11 @@ function filesUnder(dir, base = dir) {
 
 const page = (site, rel) => fs.readFileSync(path.join(site.dir, rel), 'utf8')
 
-const english = build(false)
+const english = build(false, [languages[0]])
+const repository = build(false)
 const both = build(true)
 test.after(() => {
-  for (const site of [english, both])
+  for (const site of [english, repository, both])
     fs.rmSync(site.tmp, { recursive: true, force: true })
 })
 
@@ -228,13 +277,19 @@ test('the English-only build has neither alternates nor a language switch', () =
   }
 })
 
-test('a second language gets every page under its prefix, with its own lang', () => {
+test('a further language gets every page under its prefix, with its own lang', () => {
   const html = filesUnder(both.dir).filter((f) => f.endsWith('.html'))
   assert.deepEqual(html, [
     '404.html',
     'download/index.html',
     'help/index.html',
     'index.html',
+    'ja/404.html',
+    'ja/download/index.html',
+    'ja/help/index.html',
+    'ja/index.html',
+    'ja/networks/index.html',
+    'ja/releases/index.html',
     'networks/index.html',
     'releases/index.html',
     'xx/404.html',
@@ -291,7 +346,7 @@ test("the language switch of the 404 page leads to each language's home page", (
     const hrefs = html
       .match(/<a [^>]*hreflang="[^"]*"[^>]*>/g)
       .map((a) => a.match(/href="([^"]*)"/)[1])
-    assert.deepEqual(hrefs, ['/', '/xx/'], `${prefix}404.html`)
+    assert.deepEqual(hrefs, ['/', '/ja/', '/xx/'], `${prefix}404.html`)
   }
 })
 
@@ -378,6 +433,67 @@ test("the second language's pages show only marker strings and untranslated name
       where,
     )
   }
+})
+
+// Hiragana, katakana or a CJK ideograph.
+const JAPANESE = /[\u3040-\u30ff\u3400-\u9fff]/u
+
+test('every piece of text on a Japanese page is Japanese or a name', () => {
+  for (const [rel] of PAGES) {
+    const read = extract(page(repository, path.join('ja', rel)))
+    assert.ok(read.text.length > 0, rel)
+    const items = [
+      ...read.text,
+      ...read.head.map(([, v]) => v),
+      ...read.attrs.map(([, v]) => v),
+    ]
+    for (const item of items) {
+      // The title of a publication that exists in English only.
+      if (
+        JAPANESE.test(item) ||
+        item === i18n.ja.global.networks.musashi.operations_label
+      )
+        continue
+      assert.equal(
+        leftover(item).match(/\p{L}/u),
+        null,
+        `ja/${rel}: "${item}" is not Japanese`,
+      )
+    }
+  }
+})
+
+test("each page names its own language's link preview picture", () => {
+  for (const l of languages) {
+    const png = fs.readFileSync(path.join(ROOT, 'dojo/static', l.image))
+    assert.deepEqual(
+      [png.readUInt32BE(16), png.readUInt32BE(20)],
+      [1200, 630],
+      l.image,
+    )
+    for (const [rel] of PAGES)
+      assert.ok(
+        page(repository, path.join(l.prefix, rel)).includes(
+          `<meta property="og:image" content="https://dojo.daedaluswallet.io${l.image}">`,
+        ),
+        `${l.code} ${rel}`,
+      )
+  }
+})
+
+test('the Japanese pages hand their scripts Japanese strings and dates', () => {
+  const home = page(repository, 'ja/index.html')
+  const releases = page(repository, 'ja/releases/index.html')
+  const attr = (html, name) =>
+    decode(html.match(new RegExp(`${name}="([^"]*)"`))[1])
+  assert.equal(attr(home, 'data-lang'), 'ja')
+  assert.deepEqual(
+    JSON.parse(attr(home, 'data-strings')),
+    i18n.ja.global.script,
+  )
+  assert.equal(attr(releases, 'data-lang'), 'ja')
+  assert.equal(attr(releases, 'data-path'), '/ja/releases/')
+  assert.deepEqual(JSON.parse(attr(releases, 'data-date')), i18n.ja.global.date)
 })
 
 test('the checks above would catch English left in a template', () => {

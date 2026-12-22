@@ -3,24 +3,21 @@ title: En (English) help page content
 content:
   meta:
     title: Help | Daedalus Dojo
-    description: Where to report a defect in Daedalus Dojo and where to ask anything else.
+    description: Where to report a problem with Daedalus Dojo and where to ask anything else.
   heading: Help
   lede: >-
-    Report a defect on GitHub. Ask anything else through the Daedalus support
-    portal.
+    Report a problem or ask a question through the Daedalus support portal.
   report:
-    heading: Report a defect
+    heading: Report a problem
     how: >-
-      If Daedalus Dojo does something wrong, report it with the bug report form
-      in the Daedalus repository on GitHub. You need a GitHub account. Give the
-      Daedalus Dojo version, your operating system, the network, the steps that
-      cause the problem, and what you expected to happen.
-    button: Open the bug report form
-    public: >-
-      Issues on GitHub are public. Never post a recovery phrase, a spending
-      password, log files or wallet files there. The {link} shows what has
-      already been reported.
-    public_link: list of open issues
+      If Daedalus Dojo does something wrong, report it through the Daedalus
+      support portal. Give the Daedalus Dojo version, your operating system, the
+      network, the steps that cause the problem, and what you expected to
+      happen.
+    button: Open the support portal
+    never_send: >-
+      Never send anyone, including support, a recovery phrase, a spending
+      password or wallet files.
   ask:
     heading: Ask anything else
     text: >-
